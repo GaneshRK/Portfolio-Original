@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ project.title }} — Ramganesh R{% endblock %}
+{% block content %}
+<section class="content-card">
+  <h2>{{ project.title }}</h2>
+  {% if project.image %}
+  <div class="project-image-wrapper">
+    <img class="project-image" src="{{ project.image.url }}" alt="{{ project.title }}">
+  </div>
+  {% endif %}
+  <p>{{ project.description }}</p>
+  <p><strong>Category:</strong> {{ project.get_category_display }}</p>
+  <p class="card-links">
+    {% if project.github_url %}
+    <a href="{{ project.github_url }}" target="_blank">GitHub</a>
+    {% endif %}
+    {% if project.demo_url %}
+    <a href="{{ project.demo_url }}" target="_blank">Live Demo</a>
+    {% endif %}
+  </p>
+</section>
+{% endblock %}

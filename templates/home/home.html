@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Home — Ramganesh R{% endblock %}
+{% block extra_head %}
+<meta name="theme-color" content="#000000">
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-flex">
+    <div class="hero-inner">
+      <h1 class="hero-title">Hi, I'm <span class="accent">Ramganesh R</span></h1>
+      <p class="hero-sub">Professional Web Designer & Full-Stack Web Developer</p>
+      <p class="typewriter">I build web apps • hardware projects • AI models</p>
+
+      <div class="hero-actions">
+        <a class="btn hover-grow" href="{% url 'projects' %}">View Projects</a>
+        <a class="btn ghost hover-grow" href="{% url 'contact' %}">Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <img src="/static/img/img1.png" alt="Ramganesh" class="hero-image">
+    </div>
+  </div>
+</section>
+<section class="preview">
+  <h2>My Projects</h2>
+  <div class="project-large-grid">
+    {% for p in projects %}
+    <article class="project-large-card">
+      {% if p.image %}
+      <img src="{{ p.image.url }}" alt="{{ p.title }}" class="project-img">
+      {% endif %}
+
+      <div class="project-content">
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.short_desc }}</p>
+
+        <div class="project-links">
+          {% if p.github_url %}
+          <a href="{{ p.github_url }}" target="_blank">GitHub</a>
+          {% endif %}
+          
+          {% if p.demo_url %}
+          <a href="{{ p.demo_url }}" target="_blank">Live Demo</a>
+          {% endif %}
+        </div>
+        <a href="{% url 'project_detail' p.slug %}" class="view-btn">
+          View Details →
+        </a>
+      </div>
+    </article>
+    {% empty %}
+    <p>No projects yet — add them via the admin panel.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

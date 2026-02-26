@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Contact — Ramganesh R{% endblock %}
+
+{% block content %}
+<section class="content-card contact-card">
+  <h2>Contact Me</h2>
+  {% if sent %}
+    <p class="success">Thanks — your message was received (simulated).</p>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="form-group">
+      {{ form.name.label_tag }}
+      {{ form.name }}
+    </div>
+    <div class="form-group">
+      {{ form.email.label_tag }}
+      {{ form.email }}
+    </div>
+    <div class="form-group">
+      {{ form.message.label_tag }}
+      {{ form.message }}
+    </div>
+    <button class="btn submit-btn" type="submit">Send Message</button>
+  </form>
+</section>
+{% endblock %}

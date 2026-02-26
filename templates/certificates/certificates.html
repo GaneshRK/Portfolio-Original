@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Certificates — Ramganesh R{% endblock %}
+
+{% block content %}
+<section class="content-card">
+  <h2>Certificates</h2>
+  <div class="grid">
+    {% for c in certificates %}
+    <article class="card">
+      {% if c.image %}
+        <img src="{{ c.image.url }}" alt="{{ c.title }}">
+      {% endif %}
+      <div class="card-body">
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.issuer }}</p>
+        {% if c.issued_date %}
+          <small>{{ c.issued_date }}</small>
+        {% endif %}
+      </div>
+    </article>
+    {% empty %}
+      <p>No certificates yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
