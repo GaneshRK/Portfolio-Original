@@ -1,34 +1,63 @@
-{% extends 'base.html' %}
+{% extends 'base/base.html' %}
 {% block title %}Projects — Ramganesh R{% endblock %}
-{% block content %}
-<section class="content-card">
-  <h2>Projects</h2>
-  <div class="grid">
-  {% for p in projects %}
-    <article class="card">
-      {% if p.image %}
-        <img src="{{ p.image.url }}" alt="{{ p.title }}">
-      {% endif %}
-      <div class="card-body">
-        <h3>{{ p.title }}</h3>
-        <p>{{ p.short_desc }}</p>
 
-        <div class="card-links">
-          {% if p.github_url %}
-            <a href="{{ p.github_url }}" target="_blank">GitHub</a>
-          {% endif %}
-          {% if p.demo_url %}
-            <a href="{{ p.demo_url }}" target="_blank">Live</a>
-          {% endif %}
-        </div>
-        <a href="{% url 'project_detail' p.slug %}" class="view-btn">
-          View Details →
-        </a>
-      </div>
-    </article>
-  {% empty %}
-    <p>No projects yet.</p>
-  {% endfor %}
-  </div>
+{% block content %}
+
+<!-- HEADER -->
+<section class="section center page-animate fade-up">
+  <h1 class="page-title">My Work</h1>
+  <p class="page-sub">
+    Real-world projects in AI, full-stack development, and system design.
+  </p>
 </section>
+
+<!-- PROJECT LIST (FEATURE STYLE) -->
+<section class="section page-animate fade-in">
+
+  {% for p in projects %}
+  <div class="featured project-item">
+
+    <!-- TEXT -->
+    <div class="featured-text">
+
+      <h2>{{ p.title }}</h2>
+
+      <p>{{ p.description|truncatewords:25 }}</p>
+
+      <div class="links">
+        {% if p.github_link %}
+        <a href="{{ p.github_link }}" target="_blank">GitHub</a>
+        {% endif %}
+        {% if p.live_link %}
+        <a href="{{ p.live_link }}" target="_blank">Live</a>
+        {% endif %}
+      </div>
+
+      {% if p.slug %}
+      <a href="{% url 'projects:project_detail' p.slug %}" class="btn">
+        View Project →
+      </a>
+      {% endif %}
+
+    </div>
+
+    <!-- IMAGE -->
+    {% if p.image %}
+    <div class="featured-img">
+      <img src="{{ p.image.url }}" alt="{{ p.title }}">
+    </div>
+    {% endif %}
+
+  </div>
+  {% empty %}
+
+  <div class="empty">
+    <h3>No Projects Yet</h3>
+    <p>Add projects from admin to display here.</p>
+  </div>
+
+  {% endfor %}
+
+</section>
+
 {% endblock %}

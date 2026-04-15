@@ -1,26 +1,64 @@
-{% extends 'base.html' %}
+{% extends 'base/base.html' %}
 {% block title %}Certificates — Ramganesh R{% endblock %}
 
 {% block content %}
-<section class="content-card">
-  <h2>Certificates</h2>
-  <div class="grid">
-    {% for c in certificates %}
-    <article class="card">
-      {% if c.image %}
-        <img src="{{ c.image.url }}" alt="{{ c.title }}">
+
+<!-- HEADER -->
+<section class="section center page-animate fade-up">
+  <h1 class="page-title">Certificates & Achievements</h1>
+  <p class="page-sub">
+    A collection of certifications, competitions, and accomplishments.
+  </p>
+</section>
+
+
+<!-- CERTIFICATES LIST -->
+<section class="section page-animate fade-in">
+
+  {% for c in certificates %}
+  <div class="cert-item">
+
+    <!-- IMAGE -->
+    {% if c.image %}
+    <div class="cert-image">
+      <img src="{{ c.image.url }}" alt="{{ c.title }}">
+    </div>
+    {% endif %}
+
+    <!-- CONTENT -->
+    <div class="cert-details">
+
+      <h2>{{ c.title }}</h2>
+
+      <p class="issuer">
+        {{ c.issuer }}
+      </p>
+
+      {% if c.issued_date %}
+      <p class="date">
+        📅 {{ c.issued_date }}
+      </p>
       {% endif %}
-      <div class="card-body">
-        <h3>{{ c.title }}</h3>
-        <p>{{ c.issuer }}</p>
-        {% if c.issued_date %}
-          <small>{{ c.issued_date }}</small>
+
+      <div class="cert-actions">
+        {% if c.image %}
+        <a href="{{ c.image.url }}" target="_blank" class="btn ghost">
+          View Certificate
+        </a>
         {% endif %}
       </div>
-    </article>
-    {% empty %}
-      <p>No certificates yet.</p>
-    {% endfor %}
+
+    </div>
+
   </div>
+
+  {% empty %}
+  <div class="empty">
+    <h3>No Certificates Yet</h3>
+    <p>Add certificates from admin panel.</p>
+  </div>
+  {% endfor %}
+
 </section>
+
 {% endblock %}

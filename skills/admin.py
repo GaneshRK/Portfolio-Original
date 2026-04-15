@@ -4,3 +4,5 @@ from .models import Skill
 @admin.register(Skill)
 class SkillAdmin(admin.ModelAdmin):
     list_display = ['name', 'percentage']
+    search_fields = ['name']
+    list_editable = ['percentage']

@@ -1,56 +1,173 @@
-{% extends 'base.html' %}
+{% extends 'base/base.html' %}
+{% load static %}
 {% block title %}Home — Ramganesh R{% endblock %}
+
 {% block extra_head %}
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#050505">
 {% endblock %}
+
 {% block content %}
-<section class="hero">
+
+<!-- ================= HERO ================= -->
+<section class="hero page-animate fade-up">
   <div class="hero-flex">
-    <div class="hero-inner">
-      <h1 class="hero-title">Hi, I'm <span class="accent">Ramganesh R</span></h1>
-      <p class="hero-sub">Professional Web Designer & Full-Stack Web Developer</p>
-      <p class="typewriter">I build web apps • hardware projects • AI models</p>
+
+    <div class="hero-inner  page-animate fade-left">
+
+      <h1 class="hero-title">
+        I build <span class="accent">AI-powered systems</span><br>
+        & scalable web applications
+      </h1>
+
+      <p class="hero-sub">
+        Full Stack Developer • AI Engineer • System Builder
+      </p>
+
+      <p class="hero-desc">
+        I design and develop high-performance applications combining 
+        modern web technologies with AI to solve real-world problems.
+      </p>
 
       <div class="hero-actions">
-        <a class="btn hover-grow" href="{% url 'projects' %}">View Projects</a>
-        <a class="btn ghost hover-grow" href="{% url 'contact' %}">Contact Me</a>
-      </div>
-    </div>
-    <div class="hero-image-wrap">
-      <img src="/static/img/img1.png" alt="Ramganesh" class="hero-image">
-    </div>
-  </div>
-</section>
-<section class="preview">
-  <h2>My Projects</h2>
-  <div class="project-large-grid">
-    {% for p in projects %}
-    <article class="project-large-card">
-      {% if p.image %}
-      <img src="{{ p.image.url }}" alt="{{ p.title }}" class="project-img">
-      {% endif %}
+        <a class="btn" href="{% url 'projects:project_list' %}">
+          <i data-lucide="briefcase"></i>My Work
+        </a>
 
-      <div class="project-content">
-        <h3>{{ p.title }}</h3>
-        <p>{{ p.short_desc }}</p>
-
-        <div class="project-links">
-          {% if p.github_url %}
-          <a href="{{ p.github_url }}" target="_blank">GitHub</a>
-          {% endif %}
-          
-          {% if p.demo_url %}
-          <a href="{{ p.demo_url }}" target="_blank">Live Demo</a>
-          {% endif %}
-        </div>
-        <a href="{% url 'project_detail' p.slug %}" class="view-btn">
-          View Details →
+        <a class="btn ghost" href="{{ profile.resume.url }}" target="_blank">
+          <i data-lucide="file-text"></i>Resume
         </a>
       </div>
-    </article>
-    {% empty %}
-    <p>No projects yet — add them via the admin panel.</p>
-    {% endfor %}
+
+      <!-- SOCIAL -->
+      <div class="hero-socials">
+        <a href="{{ profile.github }}" target="_blank">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 .5C5.7.5.7 5.6.7 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1.7 2.1 2.6 2.6.2-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.3 12C23.3 5.6 18.3.5 12 .5z"/>
+          </svg>
+          GitHub
+        </a>
+        <a href="{{ profile.linkedin }}" target="_blank">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.5 0h3.6v2.2h.1c.5-.9 1.8-2.2 3.8-2.2 4 0 4.7 2.6 4.7 6V24h-4v-7.1c0-1.7 0-3.9-2.4-3.9s-2.7 1.8-2.7 3.8V24h-4V8z"/>
+          </svg>
+          LinkedIn
+        </a>
+        <a href="mailto:{{ profile.email }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2 4h20c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H2c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm10 7L2 6v12h20V6l-10 5z"/>
+          </svg>
+          Email
+        </a>
+      </div>
+
+    </div>
+
+    <div class="hero-image-wrap page-animate fade-right">
+      <img src="{% static 'img/pic.jpg' %}" class="hero-image">
+    </div>
+
   </div>
 </section>
+
+
+<!-- ================= STATS ================= -->
+<section class="section">
+  <div class="grid">
+
+    <div class="card stat-card page-animate fade-left">
+      <h2>15+</h2>
+      <p>Projects Built</p>
+    </div>
+
+    <div class="card stat-card page-animate fade-right">
+      <h2>10+</h2>
+      <p>Technologies</p>
+    </div>
+
+    <div class="card stat-card page-animate fade-left">
+      <h2>100%</h2>
+      <p>Execution Mindset</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= ABOUT PREVIEW ================= -->
+<section class="section  page-animate fade-in">
+  <div class="card">
+    <h2>Who I Am</h2>
+    <p>
+      I'm an AI & Full Stack Developer focused on building intelligent systems,
+      scalable platforms, and real-world tech solutions.
+    </p>
+
+    <a href="{% url 'core:about' %}" class="btn ghost" style="margin-top:15px;">
+      More About Me →
+    </a>
+  </div>
+</section>
+
+
+<!-- ================= FEATURED PROJECTS ================= -->
+<section class="section page-animate fade-up">
+
+  <div class="section-header">
+    <h2>Featured Projects</h2>
+    <a href="{% url 'projects:project_list' %}" class="btn ghost">
+      View All →
+    </a>
+  </div>
+
+  <div class="grid">
+
+    {% for p in projects|slice:":4" %}
+    <article class="card">
+
+      {% if p.image %}
+      <img src="{{ p.image.url }}" alt="{{ p.title }}">
+      {% endif %}
+
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.short_desc }}</p>
+
+      <div class="project-links">
+        {% if p.github_url %}
+        <a href="{{ p.github_url }}" target="_blank">GitHub</a>
+        {% endif %}
+
+        {% if p.demo_url %}
+        <a href="{{ p.demo_url }}" target="_blank">Live</a>
+        {% endif %}
+      </div>
+
+      {% if p.slug %}
+        <a href="{% url 'projects:project_detail' p.slug %}" class="view-btn">
+          View Details →
+        </a>
+      {% endif %}
+
+    </article>
+    {% endfor %}
+
+  </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+<section class="section cta-section page-animate fade-up">
+
+  <h2>Let’s Build Something Powerful</h2>
+
+  <p>
+    Have an idea, project, or startup? Let’s turn it into reality.
+  </p>
+
+  <a href="{% url 'contact:contact' %}" class="view-btn">
+    <i data-lucide="phone"></i>Contact Me
+  </a>
+
+</section>
+
 {% endblock %}

@@ -16,5 +16,9 @@ def home(request):
         'projects': projects,
         'certificates': certificates,
     }
-
     return render(request, 'home/home.html', context)
+
+
+def about(request):
+    profile = SiteProfile.objects.first()
+    return render(request, 'about/about.html', {'profile': profile})

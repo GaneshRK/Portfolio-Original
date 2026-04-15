@@ -6,7 +6,7 @@ class SiteProfile(models.Model):
     bio = models.TextField()
     profile_image = models.ImageField(upload_to='profile/')
     resume = models.FileField(upload_to='resume/', blank=True, null=True)
-
+    email = models.EmailField(blank=True, null=True)
     linkedin = models.URLField(blank=True, null=True)
     github = models.URLField(blank=True, null=True)
     twitter = models.URLField(blank=True, null=True)

@@ -1,22 +1,57 @@
-{% extends 'base.html' %}
+{% extends 'base/base.html' %}
 {% block title %}{{ project.title }} — Ramganesh R{% endblock %}
+
 {% block content %}
-<section class="content-card">
-  <h2>{{ project.title }}</h2>
-  {% if project.image %}
-  <div class="project-image-wrapper">
-    <img class="project-image" src="{{ project.image.url }}" alt="{{ project.title }}">
-  </div>
-  {% endif %}
-  <p>{{ project.description }}</p>
-  <p><strong>Category:</strong> {{ project.get_category_display }}</p>
-  <p class="card-links">
-    {% if project.github_url %}
-    <a href="{{ project.github_url }}" target="_blank">GitHub</a>
-    {% endif %}
-    {% if project.demo_url %}
-    <a href="{{ project.demo_url }}" target="_blank">Live Demo</a>
-    {% endif %}
-  </p>
+
+<!-- ================= HERO ================= -->
+<section class="section center page-animate fade-up">
+  <h1 class="page-title">{{ project.title }}</h1>
 </section>
+
+<!-- ================= IMAGE ================= -->
+{% if project.image %}
+<div class="project-banner  page-animate fade-up">
+  <img src="{{ project.image.url }}" alt="{{ project.title }}">
+</div>
+{% endif %}
+
+
+<!-- ================= MAIN LAYOUT ================= -->
+<section class="project-layout page-animate fade-in">
+
+  <!-- LEFT CONTENT -->
+  <div class="project-main  page-animate fade-left">
+
+    <h2>Overview</h2>
+    <p>{{ project.description }}</p>
+
+  </div>
+
+
+  <!-- RIGHT SIDEBAR -->
+  <div class="project-sidebar page-animate fade-right">
+
+    <h3>Project Info</h3>
+
+    <!-- LINKS -->
+    <div class="project-actions">
+
+      {% if project.github_link %}
+      <a href="{{ project.github_link }}" target="_blank" class="btn">
+        <i data-lucide="github"></i> GitHub
+      </a>
+      {% endif %}
+
+      {% if project.live_link %}
+      <a href="{{ project.live_link }}" target="_blank" class="btn ghost">
+        <i data-lucide="globe"></i> Live Demo
+      </a>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+</section>
+
 {% endblock %}

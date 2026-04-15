@@ -1,23 +1,65 @@
-{% extends 'base.html' %}
+{% extends 'base/base.html' %}
 {% block title %}About — Ramganesh R{% endblock %}
+
 {% block content %}
-<section class="content-card about-card">
-  <h2>About Me</h2>
+
+<section class="about-hero  page-animate fade-up">
+  <h1 class="page-title">About Me</h1>
+  <p class="about-tagline">
+    Building intelligent systems & powerful digital experiences.
+  </p>
+</section>
+
+<section class="about-card-pro page-animate fade-in">
   <div class="about-flex">
-    <div class="about-image-wrap">
-      <img src="/static/img/img3.png" alt="Ramganesh" class="about-image">
+
+    <div class="about-image-wrap page-animate fade-left">
+      <img src="/static/img/pic1.jpg" class="about-image">
     </div>
-    <div class="about-info">
-      <p><strong>Name:</strong> Ramganesh R</p>
-      <p><strong>From:</strong> Thoothukudi, Tamil Nadu</p>
-      <p><strong>Education:</strong>Bachelor of Technology in Computer Science and Engineering (Artificial Intelligence and Machine Learning). </p>
-      <h3>Experience & Achievements</h3>
-      <ul>
-        <li>Completed several web application projects and hardware projects.</li>
-        <li>Participated in Technoxian World International Championship.</li>
-        <li>Certificates from multiple tech & non-tech events across colleges.</li>
-      </ul>
+
+    <div class="about-info page-animate fade-right">
+
+      <h2>Hi, I'm Ramganesh <i data-lucide="hand"></i></h2>
+
+      <p>
+        I'm a passionate <strong>AI & Full Stack Developer</strong>,
+        focused on building real-world solutions using modern technologies.
+      </p>
+
+      <p>
+        I specialize in developing scalable web applications, AI-driven systems,
+        and hardware-integrated solutions.
+      </p>
+
+      <div class="about-highlights">
+        <div><i data-lucide="rocket"></i>  15+ Projects Built</div>
+        <div><i data-lucide="bot"></i>  AI & ML Specialist</div>
+        <div><i data-lucide="zap"></i>  Full Stack Developer</div>
+      </div>
+
     </div>
+
   </div>
 </section>
+
+<section class="timeline page-animate fade-up">
+  <h2>My Journey</h2>
+
+  <div class="timeline-item">
+    <h3><i data-lucide="graduation-cap"></i> Engineering Student</h3>
+    <p>B.Tech in AI & ML — building strong foundations in intelligent systems.</p>
+  </div>
+
+  <div class="timeline-item">
+    <h3><i data-lucide="trophy"></i> Technoxian Participant</h3>
+    <p>Participated in international robotics competition.</p>
+  </div>
+
+  <div class="timeline-item">
+    <h3><i data-lucide="laptop"></i> Developer</h3>
+    <p>Built multiple real-world web and hardware projects.</p>
+  </div>
+
+</section>
+
 {% endblock %}
