@@ -1,15 +1,36 @@
  /* ================= ICONS & ANIMATIONS ================= */
  
- document.addEventListener("DOMContentLoaded", () => {
-    lucide.createIcons();
-  });
-  document.getElementById("year").textContent = new Date().getFullYear();
-  document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
+  lucide.createIcons();
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ================= DROPDOWN MENU ================= */
+document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.querySelector('.nav-toggle');
   const navLinks = document.querySelector('.nav-links');
 
-  toggle.addEventListener('click', () => {
+  if (!toggle || !navLinks) return;
+
+  // Toggle menu when clicking button
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
     navLinks.classList.toggle('show');
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!navLinks.contains(e.target) && e.target !== toggle) {
+      navLinks.classList.remove('show');
+    }
+  });
+
+  // Close menu when clicking a link
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('show');
+    });
   });
 });
 document.addEventListener("DOMContentLoaded", () => {
