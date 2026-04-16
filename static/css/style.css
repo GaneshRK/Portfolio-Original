@@ -78,12 +78,20 @@ body::after{
 }
 /* NAVBAR */
 .navbar{
-  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
-  backdrop-filter: blur(6px);
-  position:sticky;
-  top:0;
-  z-index:50;
-  border-bottom:1px solid rgba(255,255,255,0.03);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  /* 💎 TRUE GLASS EFFECT */
+  background: rgba(15, 10, 30, 0.35);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+
+  /* ✨ LIGHT EDGE + DEPTH */
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 
+    0 8px 32px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.06);
 }
 .navbar .container{
   display:flex;
@@ -118,23 +126,47 @@ body::after{
   color:var(--muted);
   cursor:pointer;
 }
-
 @media(max-width:700px){
-  .nav-toggle{display:block;}
-
   .nav-links{
     display:none;
     flex-direction:column;
     position:absolute;
-    top:60px;
-    left:0;
-    width:100%;
-    background:var(--surface);
-    border-top:1px solid rgba(255,255,255,0.05);
-    padding:12px 0;
+    top:70px;
+    left:50%;
+    transform: translateX(-50%);
+    width:92%;
+
+    /* 💎 GLASS BACKGROUND */
+    background: rgba(22, 15, 40, 0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+    /* ✨ PREMIUM BORDER */
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+
+    /* 🌌 DEPTH + FLOATING */
+    box-shadow: 
+      0 20px 60px rgba(0,0,0,0.6),
+      inset 0 1px 0 rgba(255,255,255,0.08);
+
+    padding:16px 0;
     z-index:100;
+
+    /* 🔥 SMOOTH APPEAR */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(-10px);
+    transition: all 0.35s ease;
   }
-  .nav-links.show{display:flex;}
+
+  .nav-links.show{
+    display:flex;
+    opacity:1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  .nav-toggle{display:block;}
 
   .nav-links li{
     margin:8px 0;
@@ -804,7 +836,30 @@ body::after{
 @media(max-width:768px){
   .grid{grid-template-columns:1fr;}
 }
+@media(max-width:768px){
+  .project-item{
+    flex-direction: column !important;
+  }
 
+  /* 🔥 FORCE TEXT FIRST, IMAGE BELOW */
+  .featured-text{
+    order: 1;
+  }
+
+  .featured-img{
+    order: 2;
+  }
+  .featured{
+    text-align:center;
+    gap:20px;
+  }
+
+  .featured-img img{
+    width:100%;
+    max-width:350px;
+    margin:auto;
+  }
+}
 /* ----------------------------------------------------
    CERTIFICATES PAGE
 ----------------------------------------------------*/
