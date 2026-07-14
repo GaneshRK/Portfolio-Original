@@ -3,60 +3,88 @@
 
 {% block content %}
 
-<!-- HEADER -->
-<section class="section center page-animate fade-up">
-  <h1 class="page-title">Certificates & Achievements</h1>
-  <p class="page-sub">
-    A collection of certifications, competitions, and accomplishments.
+<!-- ================= HERO ================= -->
+
+<section class="cert-hero page-animate fade-up">
+
+  <span class="section-tag">
+    ACHIEVEMENTS
+  </span>
+
+  <h1 class="cert-main-title">
+    Certificates & Achievements
+  </h1>
+
+  <p class="cert-main-sub">
+    Certifications, competitions and milestones
+    that reflect my learning and innovation journey.
   </p>
+
 </section>
 
 
-<!-- CERTIFICATES LIST -->
-<section class="section page-animate fade-in">
+<!-- ================= CERT GRID ================= -->
+
+<section class="cert-pro-grid page-animate fade-in">
 
   {% for c in certificates %}
-  <div class="cert-item">
+
+  <article class="cert-pro-card">
 
     <!-- IMAGE -->
     {% if c.image %}
-    <div class="cert-image">
-      <img src="{{ c.image.url }}" alt="{{ c.title }}">
+    <div class="cert-pro-image">
+
+      <img src="{{ c.image.url }}"
+           alt="{{ c.title }}">
+
+      <div class="cert-overlay">
+
+        <a href="{{ c.image.url }}"
+           target="_blank">
+           View
+        </a>
+
+      </div>
+
     </div>
     {% endif %}
 
     <!-- CONTENT -->
-    <div class="cert-details">
+
+    <div class="cert-pro-content">
 
       <h2>{{ c.title }}</h2>
 
-      <p class="issuer">
+      <p class="cert-issuer">
         {{ c.issuer }}
       </p>
 
       {% if c.issued_date %}
-      <p class="date">
-        📅 {{ c.issued_date }}
-      </p>
-      {% endif %}
-
-      <div class="cert-actions">
-        {% if c.image %}
-        <a href="{{ c.image.url }}" target="_blank" class="btn ghost">
-          View Certificate
-        </a>
-        {% endif %}
+      <div class="cert-date-pill">
+        <i data-lucide="calendar"></i>
+        {{ c.issued_date }}
       </div>
+      {% endif %}
 
     </div>
 
-  </div>
+  </article>
 
   {% empty %}
-  <div class="empty">
+
+  <div class="empty-cert">
+
+    <i data-lucide="award"></i>
+
     <h3>No Certificates Yet</h3>
-    <p>Add certificates from admin panel.</p>
+
+    <p>
+      Add certificates from admin panel.
+    </p>
+
   </div>
+
   {% endfor %}
 
 </section>

@@ -1,56 +1,152 @@
 {% extends 'base/base.html' %}
+{% load static %}
 {% block title %}{{ project.title }} — Ramganesh R{% endblock %}
 
 {% block content %}
 
 <!-- ================= HERO ================= -->
-<section class="section center page-animate fade-up">
-  <h1 class="page-title">{{ project.title }}</h1>
+
+<section class="project-hero-pro page-animate fade-up">
+
+  <span class="section-tag">
+    PROJECT CASE STUDY
+  </span>
+
+  <h1 class="project-main-title">
+    {{ project.title }}
+  </h1>
+
+  <p class="project-main-sub">
+    Building innovation through intelligent systems
+    and scalable technology.
+  </p>
+
 </section>
 
-<!-- ================= IMAGE ================= -->
+
+<!-- ================= BANNER ================= -->
+
 {% if project.image %}
-<div class="project-banner  page-animate fade-up">
-  <img src="{{ project.image.url }}" alt="{{ project.title }}">
-</div>
+<section class="project-banner-pro page-animate fade-up">
+
+  <div class="banner-glow"></div>
+
+  <img src="{{ project.image.url }}"
+       alt="{{ project.title }}">
+
+</section>
 {% endif %}
 
 
-<!-- ================= MAIN LAYOUT ================= -->
-<section class="project-layout page-animate fade-in">
+<!-- ================= MAIN ================= -->
 
-  <!-- LEFT CONTENT -->
-  <div class="project-main  page-animate fade-left">
+<section class="project-detail-grid page-animate fade-in">
 
-    <h2>Overview</h2>
-    <p>{{ project.description }}</p>
+  <!-- LEFT -->
+
+  <div class="project-detail-main page-animate fade-left">
+
+    <div class="detail-card">
+
+      <h2>
+        Overview
+      </h2>
+
+      <p>
+        {{ project.description }}
+      </p>
+
+    </div>
+
+    <div class="detail-card">
+
+      <h2>
+        Tech Stack
+      </h2>
+
+      <div class="tech-pills-detail">
+
+        {% for tech in project.tech_stack.split %}
+        <span>{{ tech }}</span>
+        {% endfor %}
+
+      </div>
+
+    </div>
 
   </div>
 
 
-  <!-- RIGHT SIDEBAR -->
-  <div class="project-sidebar page-animate fade-right">
+  <!-- RIGHT -->
 
-    <h3>Project Info</h3>
+  <aside class="project-detail-side page-animate fade-right">
 
-    <!-- LINKS -->
-    <div class="project-actions">
+    <div class="side-card">
+
+      <h3>
+        Project Links
+      </h3>
 
       {% if project.github_link %}
-      <a href="{{ project.github_link }}" target="_blank" class="btn">
-        <i data-lucide="github"></i> GitHub
+      <a href="{{ project.github_link }}"
+         target="_blank"
+         class="cta-button detail-btn">
+
+        <i data-lucide="github"></i>
+        GitHub
+
       </a>
       {% endif %}
 
       {% if project.live_link %}
-      <a href="{{ project.live_link }}" target="_blank" class="btn ghost">
-        <i data-lucide="globe"></i> Live Demo
+      <a href="{{ project.live_link }}"
+         target="_blank"
+         class="btn ghost detail-btn">
+
+        <i data-lucide="globe"></i>
+        Live Demo
+
       </a>
       {% endif %}
 
     </div>
 
-  </div>
+    <div class="side-card">
+
+      <h3>
+        Built With
+      </h3>
+
+      <p>
+        {{ project.tech_stack }}
+      </p>
+
+    </div>
+
+  </aside>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="project-cta page-animate fade-up">
+
+  <div class="cta-glow"></div>
+
+  <h2>
+    Interested In Similar Work?
+  </h2>
+
+  <p>
+    Let's build scalable, intelligent and
+    impactful digital products.
+  </p>
+
+  <a href="{% url 'contact:contact' %}"
+     class="cta-button">
+     Start Collaboration
+  </a>
 
 </section>
 

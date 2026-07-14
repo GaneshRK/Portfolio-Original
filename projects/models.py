@@ -1,12 +1,24 @@
 from django.db import models
 from django.utils.text import slugify
 
+
 class Project(models.Model):
     title = models.CharField(max_length=200)
     slug = models.SlugField(unique=True, blank=True)
 
+    short_desc = models.CharField(
+        max_length=180,
+        blank=True,
+        help_text="Short project summary"
+    )
+
     description = models.TextField()
-    image = models.ImageField(upload_to='projects/', blank=True, null=True)
+
+    image = models.ImageField(
+        upload_to='projects/',
+        blank=True,
+        null=True
+    )
 
     github_link = models.URLField(blank=True, null=True)
     live_link = models.URLField(blank=True, null=True)

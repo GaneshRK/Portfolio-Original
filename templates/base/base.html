@@ -18,22 +18,91 @@
 </head>
 <body>
 <nav class="navbar">
-  <div class="container">
+
+  <!-- GLOW -->
+  <div class="nav-blur"></div>
+
+  <div class="container nav-container">
+
+    <!-- LOGO -->
     <a class="brand" href="{% url 'core:home' %}">
-      <span class="brand-symbol">Ramganesh</span>
-      <span class="brand-name">R</span>
+
+      <div class="brand-logo">
+          <img
+            src="{% static 'img/logo1.png' %}"
+            alt="Ramganesh Logo"
+          >
+      </div>
+
+      <div class="brand-text">
+        <strong>Ramganesh</strong>
+      </div>
+
     </a>
+
+    <!-- NAV LINKS -->
     <ul class="nav-links">
-  <li><a href="{% url 'core:about' %}">About</a></li>
-  <li><a href="{% url 'skills:skill_list' %}">Skills</a></li>
-  <li><a href="{% url 'projects:project_list' %}">Projects</a></li>
-  <li><a href="{% url 'certificates:certificate_list' %}">Certificates</a></li>
-  <li><a href="{% url 'contact:contact' %}">Contact</a></li>
-</ul>
-<button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+
+      <li>
+        <a href="{% url 'core:about' %}">
+          <i data-lucide="user"></i>
+          About
+        </a>
+      </li>
+
+      <li>
+        <a href="{% url 'skills:skill_list' %}">
+          <i data-lucide="brain"></i>
+          Skills
+        </a>
+      </li>
+
+      <li>
+        <a href="{% url 'projects:project_list' %}">
+          <i data-lucide="rocket"></i>
+          Projects
+        </a>
+      </li>
+
+      <li>
+        <a href="{% url 'certificates:certificate_list' %}">
+          <i data-lucide="award"></i>
+          Certificates
+        </a>
+      </li>
+
+      <li>
+        <a href="{% url 'contact:contact' %}">
+          <i data-lucide="mail"></i>
+          Contact
+        </a>
+      </li>
+
+    </ul>
+
+    <!-- RIGHT -->
+    <div class="nav-right">
+
+      <a href="{% url 'contact:contact' %}" class="nav-cta">
+        Hire Me
+      </a>
+
+      <!-- TOGGLE -->
+      <button class="nav-toggle" aria-label="Toggle navigation">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+      </button>
+
+    </div>
+
   </div>
+
 </nav>
-<main class="container">
+
+<main class="container {% if request.resolver_match.url_name == 'home' %}home-page{% endif %}">
   {% block content %}{% endblock %}
 </main>
 <footer class="site-footer">
@@ -43,7 +112,12 @@
     <!-- LEFT -->
     <div class="footer-left">
       <h2 class="footer-brand">Ramganesh R</h2>
-      <h4 class="footer-tagline">AI • Developer • System Builder</h4>
+      <h4 class="footer-tagline">
+      Building AI • Software • Future Systems
+      </h4>
+
+      <p class="footer-desc">Creating intelligent digital experiences, AI systems and next-generation solutions.
+      </p>
     </div>
 
     <!-- CENTER -->

@@ -1,59 +1,103 @@
 {% extends 'base/base.html' %}
+{% load static %}
 {% block title %}Projects — Ramganesh R{% endblock %}
 
 {% block content %}
 
-<!-- HEADER -->
-<section class="section center page-animate fade-up">
-  <h1 class="page-title">My Work</h1>
-  <p class="page-sub">
-    Real-world projects in AI, full-stack development, and system design.
+<!-- ================= PROJECT HERO ================= -->
+
+<section class="projects-hero page-animate fade-up">
+
+  <span class="section-tag">
+    PROJECT SHOWCASE
+  </span>
+
+  <h1 class="projects-title">
+    Building Ideas Into Reality
+  </h1>
+
+  <p class="projects-subtitle">
+    AI systems, full-stack platforms, intelligent automation
+    and real-world digital experiences.
   </p>
+
 </section>
 
-<!-- PROJECT LIST (FEATURE STYLE) -->
-<section class="section page-animate fade-in">
+
+<!-- ================= PROJECT GRID ================= -->
+
+<section class="projects-pro-grid page-animate fade-in">
 
   {% for p in projects %}
-  <div class="featured project-item">
 
-    <!-- TEXT -->
-    <div class="featured-text">
+  <article class="project-pro-card">
+
+    <!-- IMAGE -->
+    {% if p.image %}
+    <div class="project-pro-image">
+
+      <img src="{{ p.image.url }}" alt="{{ p.title }}">
+
+      <div class="project-overlay">
+
+        {% if p.github_link %}
+        <a href="{{ p.github_link }}" target="_blank">
+          GitHub
+        </a>
+        {% endif %}
+
+        {% if p.live_link %}
+        <a href="{{ p.live_link }}" target="_blank">
+          Live
+        </a>
+        {% endif %}
+
+      </div>
+
+    </div>
+    {% endif %}
+
+    <!-- CONTENT -->
+    <div class="project-pro-content">
 
       <h2>{{ p.title }}</h2>
 
-      <p>{{ p.description|truncatewords:25 }}</p>
+      <p>
+        {{ p.description|truncatewords:22 }}
+      </p>
 
-      <div class="links">
-        {% if p.github_link %}
-        <a href="{{ p.github_link }}" target="_blank">GitHub</a>
-        {% endif %}
-        {% if p.live_link %}
-        <a href="{{ p.live_link }}" target="_blank">Live</a>
-        {% endif %}
+      <!-- TECH -->
+      <div class="project-tech-pills">
+
+        {% for tech in p.tech_stack.split|slice:":4" %}
+        <span>{{ tech }}</span>
+        {% endfor %}
+
       </div>
 
       {% if p.slug %}
-      <a href="{% url 'projects:project_detail' p.slug %}" class="btn">
-        View Project →
+      <a href="{% url 'projects:project_detail' p.slug %}"
+         class="cta-button project-view-btn">
+         View Project
       </a>
       {% endif %}
 
     </div>
 
-    <!-- IMAGE -->
-    {% if p.image %}
-    <div class="featured-img">
-      <img src="{{ p.image.url }}" alt="{{ p.title }}">
-    </div>
-    {% endif %}
+  </article>
 
-  </div>
   {% empty %}
 
-  <div class="empty">
+  <div class="empty-projects">
+
+    <i data-lucide="folder-open"></i>
+
     <h3>No Projects Yet</h3>
-    <p>Add projects from admin to display here.</p>
+
+    <p>
+      Add projects from admin dashboard.
+    </p>
+
   </div>
 
   {% endfor %}

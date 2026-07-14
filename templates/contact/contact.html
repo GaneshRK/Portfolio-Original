@@ -9,62 +9,91 @@
   <span>Message sent successfully</span>
 </div>
 {% endif %}
-<section class="contact-wrapper page-animate fade-up">
 
-  <!-- HEADER -->
-  <div class="contact-header">
-    <h2>Let's Build Something Amazing</h2>
-    <p>Open for collaborations, freelance & innovative ideas</p>
+<!-- ================= HERO ================= -->
+
+<section class="contact-hero-pro page-animate fade-up">
+
+  <span class="section-tag">
+    CONNECT
+  </span>
+
+  <h1 class="contact-main-title">
+    Let's Build The Future
+  </h1>
+
+  <p class="contact-main-sub">
+    Open for collaborations, AI systems,
+    startup ideas and innovative projects.
+  </p>
+
+</section>
+
+
+<!-- ================= CONTACT GRID ================= -->
+
+<section class="contact-next page-animate fade-in">
+
+  <!-- LEFT PANEL -->
+
+  <div class="contact-info-side">
+
+    <div class="contact-info-card page-animate fade-left">
+      <i data-lucide="map-pin"></i>
+      <h3>Location</h3>
+      <p>Coimbatore, Tamil Nadu, India</p>
+    </div>
+
+    <div class="contact-info-card page-animate fade-left">
+      <i data-lucide="mail"></i>
+      <h3>Email</h3>
+      <p>{{ profile.email }}</p>
+    </div>
+
+    <div class="contact-info-card page-animate fade-left">
+      <i data-lucide="sparkles"></i>
+      <h3>Status</h3>
+      <p>Available For Projects</p>
+    </div>
+
   </div>
 
-  <div class="contact-grid">
 
-    <!-- LEFT SIDE -->
-    <div class="contact-left">
+  <!-- FORM -->
 
-      <div class="contact-box page-animate fade-left">
-         <span>Location</span>
-        <p>Coimbatore, Tamil Nadu, India</p>
+  <div class="contact-form-pro page-animate fade-right">
+
+    <div class="form-glow"></div>
+
+    <h2>
+      Send Message
+    </h2>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="input-field">
+        {{ form.name }}
       </div>
 
-      <div class="contact-box page-animate fade-left">
-         <span>Email</span>
-        <p>{{ profile.email }}</p>
+      <div class="input-field">
+        {{ form.email }}
       </div>
 
-      <div class="contact-box page-animate fade-left">
-        <span>Status</span>
-        <p>Available for projects</p>
+      <div class="input-field">
+        {{ form.subject }}
       </div>
 
-    </div>
+      <div class="input-field">
+        {{ form.message }}
+      </div>
 
-    <!-- RIGHT SIDE FORM -->
-    <div class="contact-form page-animate fade-right">
+      <button class="cta-button submit-pro-btn">
+        <i data-lucide="send"></i>
+        Send Message
+      </button>
 
-      <form method="post">
-        {% csrf_token %}
-
-        <div class="input-field page-animate fade-right">
-          {{ form.name }}
-        </div>
-
-        <div class="input-field page-animate fade-right">
-          {{ form.email }}
-        </div>
-
-        <div class="input-field page-animate fade-right">
-          {{ form.subject }}
-        </div>
-
-        <div class="input-field page-animate fade-right">
-          {{ form.message }}
-        </div>
-
-        <button class="submit-btn page-animate fade-right">Send Message 🚀</button>
-      </form>
-
-    </div>
+    </form>
 
   </div>
 

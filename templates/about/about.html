@@ -1,64 +1,173 @@
 {% extends 'base/base.html' %}
+{% load static %}
 {% block title %}About — Ramganesh R{% endblock %}
 
 {% block content %}
 
-<section class="about-hero  page-animate fade-up">
-  <h1 class="page-title">About Me</h1>
-  <p class="about-tagline">
-    Building intelligent systems & powerful digital experiences.
+<!-- ================= HERO ================= -->
+
+<section class="about-hero-pro page-animate fade-up">
+
+  <span class="section-tag">
+    ABOUT ME
+  </span>
+
+  <h1 class="about-main-title">
+    AI Developer • System Builder • Future Creator
+  </h1>
+
+  <p class="about-main-desc">
+    Building intelligent systems, AI-powered applications,
+    scalable platforms and futuristic digital experiences.
   </p>
+
 </section>
 
-<section class="about-card-pro page-animate fade-in">
-  <div class="about-flex">
 
-    <div class="about-image-wrap page-animate fade-left">
-      <img src="/static/img/pic1.jpg" class="about-image">
+<!-- ================= PROFILE ================= -->
+
+<section class="about-glass page-animate fade-up">
+
+  <div class="about-grid">
+
+    <!-- IMAGE -->
+    <div class="about-image-side page-animate fade-left">
+
+      <div class="about-ring"></div>
+
+      <img src="{% static 'img/RK1.jpeg' %}"
+           class="about-pro-image">
+
     </div>
 
-    <div class="about-info page-animate fade-right">
+    <!-- CONTENT -->
+    <div class="about-content-side page-animate fade-right">
 
-      <h2>Hi, I'm Ramganesh <i data-lucide="hand"></i></h2>
+      <h2>
+        Hi, I'm Ramganesh
+        <i data-lucide="sparkles"></i>
+      </h2>
 
       <p>
-        I'm a passionate <strong>AI & Full Stack Developer</strong>,
-        focused on building real-world solutions using modern technologies.
+        I'm an AI & Full Stack Developer focused on
+        solving real-world problems using modern technologies.
       </p>
 
       <p>
-        I specialize in developing scalable web applications, AI-driven systems,
-        and hardware-integrated solutions.
+        My work spans intelligent software systems,
+        scalable web platforms, automation, and
+        hardware-integrated innovation.
       </p>
 
-      <div class="about-highlights">
-        <div><i data-lucide="rocket"></i>  15+ Projects Built</div>
-        <div><i data-lucide="bot"></i>  AI & ML Specialist</div>
-        <div><i data-lucide="zap"></i>  Full Stack Developer</div>
+      <div class="about-tags">
+
+        <span>
+          <i data-lucide="rocket"></i>
+          15+ Projects
+        </span>
+
+        <span>
+          <i data-lucide="bot"></i>
+          AI & ML
+        </span>
+
+        <span>
+          <i data-lucide="cpu"></i>
+          System Builder
+        </span>
+
       </div>
 
     </div>
 
   </div>
+
 </section>
 
-<section class="timeline page-animate fade-up">
+
+<!-- ================= EXPERTISE ================= -->
+
+<section class="about-skills page-animate fade-up">
+
+  <h2>Core Expertise</h2>
+
+  <div class="about-skill-grid">
+
+    <div class="expert-card">
+      <i data-lucide="brain"></i>
+      <h3>Artificial Intelligence</h3>
+      <p>AI systems, ML models and intelligent automation.</p>
+    </div>
+
+    <div class="expert-card">
+      <i data-lucide="code-2"></i>
+      <h3>Full Stack Development</h3>
+      <p>Django, APIs, scalable web applications & UI systems.</p>
+    </div>
+
+    <div class="expert-card">
+      <i data-lucide="cpu"></i>
+      <h3>Hardware Innovation</h3>
+      <p>Smart devices and integrated engineering systems.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= JOURNEY ================= -->
+
+<section class="journey-section page-animate fade-up">
+
   <h2>My Journey</h2>
 
-  <div class="timeline-item">
-    <h3><i data-lucide="graduation-cap"></i> Engineering Student</h3>
-    <p>B.Tech in AI & ML — building strong foundations in intelligent systems.</p>
+  <div class="journey-line"></div>
+
+  <div class="journey-item">
+    <i data-lucide="graduation-cap"></i>
+    <div>
+      <h3>Engineering Student</h3>
+      <p>B.Tech AI & ML — building foundations in intelligent systems.</p>
+    </div>
   </div>
 
-  <div class="timeline-item">
-    <h3><i data-lucide="trophy"></i> Technoxian Participant</h3>
-    <p>Participated in international robotics competition.</p>
+  <div class="journey-item">
+    <i data-lucide="trophy"></i>
+    <div>
+      <h3>Technoxian Participant</h3>
+      <p>International robotics competition participation.</p>
+    </div>
   </div>
 
-  <div class="timeline-item">
-    <h3><i data-lucide="laptop"></i> Developer</h3>
-    <p>Built multiple real-world web and hardware projects.</p>
+  <div class="journey-item">
+    <i data-lucide="laptop"></i>
+    <div>
+      <h3>Developer & Builder</h3>
+      <p>Creating software, AI systems and real-world solutions.</p>
+    </div>
   </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="about-cta page-animate fade-up">
+
+  <h2>
+    Building the Future with AI & Innovation
+  </h2>
+
+  <p>
+    Passionate about creating technology that solves
+    meaningful real-world problems.
+  </p>
+
+  <a href="{% url 'contact:contact' %}"
+     class="cta-button">
+     Let's Connect
+  </a>
 
 </section>
 

@@ -2,245 +2,481 @@
 {% block title %}Skills — Ramganesh R{% endblock %}
 
 {% block content %}
-<style>
-.skills-3d-section{
-  margin-top:80px;
-  padding:40px;
-  background:linear-gradient(135deg,#050505,#0f0f0f);
-  border-radius:16px;
-  border:1px solid #222;
 
-  /* 🔥 LIMIT WIDTH */
-  max-width:900px;
-  margin-left:auto;
-  margin-right:auto;
-}
+<!-- ================= HERO ================= -->
 
-#skills-3d-canvas{
-  width:100%;
-  height:450px;
-  margin-top:25px;
-  border-radius:16px;
+<section class="skills-hero page-animate fade-up">
 
-  background: radial-gradient(circle at center, #0a0a0a, #000);
+  <span class="section-tag">
+    EXPERTISE
+  </span>
 
-  box-shadow: 
-    0 0 60px rgba(127,0,255,0.25),
-    inset 0 0 60px rgba(127,0,255,0.15);
-}
-</style>
-<section class="skills-pro page-animate fade-up">
+  <h1 class="skills-main-title">
+    Skills & Tech Ecosystem
+  </h1>
 
-  <h2 class="page-title center">My Expertise</h2>
+  <p class="skills-main-sub">
+    Technologies, frameworks and AI tools
+    I use to build futuristic systems.
+  </p>
 
-  <div class="skills-category page-animate fade-left">
+</section>
 
-    <h3>
-      <i data-lucide="code"></i> Development
-    </h3>
-    <div class="skills-grid">
-      <div class="skill-card"><i data-lucide="server"></i> Django</div>
-      <div class="skill-card"><i data-lucide="file-code"></i> JavaScript</div>
-      <div class="skill-card"><i data-lucide="component"></i> React</div>
+
+<!-- ================= SKILLS MATRIX ================= -->
+
+<section class="skills-matrix page-animate fade-in">
+
+  <!-- DEVELOPMENT -->
+
+  <div class="skill-category-pro">
+
+    <div class="skill-category-head">
+      <i data-lucide="code"></i>
+      <h2>Development</h2>
+    </div>
+
+    <div class="skills-pro-grid">
+
+      <div class="skill-pro-card">
+        <i data-lucide="server"></i>
+        <span>Django</span>
+      </div>
+
+      <div class="skill-pro-card">
+        <i data-lucide="file-code"></i>
+        <span>JavaScript</span>
+      </div>
+
+      <div class="skill-pro-card">
+        <i data-lucide="component"></i>
+        <span>React</span>
+      </div>
+
+      <div class="skill-pro-card">
+        <i data-lucide="database"></i>
+        <span>MySQL</span>
+      </div>
+
     </div>
 
   </div>
 
-  <div class="skills-category page-animate fade-right">
 
-    <h3>
-      <i data-lucide="cpu"></i> AI & ML
-    </h3>
-    <div class="skills-grid">
-      <div class="skill-card"><i data-lucide="brain"></i> Python</div>
-      <div class="skill-card"><i data-lucide="activity"></i> Machine Learning</div>
-      <div class="skill-card"><i data-lucide="layers"></i> Deep Learning</div>
+  <!-- AI -->
+
+  <div class="skill-category-pro">
+
+    <div class="skill-category-head">
+      <i data-lucide="brain"></i>
+      <h2>AI & Machine Learning</h2>
+    </div>
+
+    <div class="skills-pro-grid">
+
+      <div class="skill-pro-card">
+        <i data-lucide="cpu"></i>
+        <span>Python</span>
+      </div>
+
+      <div class="skill-pro-card">
+        <i data-lucide="activity"></i>
+        <span>Machine Learning</span>
+      </div>
+
+      <div class="skill-pro-card">
+        <i data-lucide="bot"></i>
+        <span>Deep Learning</span>
+      </div>
+
+      <div class="skill-pro-card">
+        <i data-lucide="sparkles"></i>
+        <span>AI Systems</span>
+      </div>
+
     </div>
 
   </div>
 
-  <div class="skills-category page-animate fade-left">
 
-    <h3>
-      <i data-lucide="settings"></i> Tools
-    </h3>
-    <div class="skills-grid">
-      <div class="skill-card"><i data-lucide="git-branch"></i> Git</div>
-      <div class="skill-card"><i data-lucide="database"></i> MySQL</div>
-      <div class="skill-card"><i data-lucide="terminal"></i> Linux</div>
+  <!-- TOOLS -->
+
+  <div class="skill-category-pro">
+
+    <div class="skill-category-head">
+      <i data-lucide="settings"></i>
+      <h2>Tools & Workflow</h2>
+    </div>
+
+    <div class="skills-pro-grid">
+
+      <div class="skill-pro-card">
+        <i data-lucide="git-branch"></i>
+        <span>Git</span>
+      </div>
+
+      <div class="skill-pro-card">
+        <i data-lucide="terminal"></i>
+        <span>Linux</span>
+      </div>
+
+      <div class="skill-pro-card">
+        <i data-lucide="monitor"></i>
+        <span>VS Code</span>
+      </div>
+
+      <div class="skill-pro-card">
+        <i data-lucide="cloud"></i>
+        <span>Cloud</span>
+      </div>
+
     </div>
 
   </div>
 
 </section>
-<!-- ================= 3D SKILLS VISUAL ================= -->
-<section class="skills-3d-section page-animate fade-in">
 
-  <h2 class="center">Tech Universe</h2>
+
+<!-- ================= TECH UNIVERSE ================= -->
+
+<section class="skills-universe page-animate fade-up">
+
+  <div class="universe-head">
+
+    <h2>Tech Universe</h2>
+
+    <p>
+      Interactive technology ecosystem
+      powering my development workflow.
+    </p>
+
+  </div>
 
   <div id="skills-3d-canvas"></div>
 
 </section>
 
-<!-- THREE JS -->
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
-const container = document.getElementById("skills-3d-canvas");
+
+const container =
+document.getElementById(
+  "skills-3d-canvas"
+);
 
 /* SCENE */
-const scene = new THREE.Scene();
+const scene =
+new THREE.Scene();
 
 /* CAMERA */
-const camera = new THREE.PerspectiveCamera(
+const camera =
+new THREE.PerspectiveCamera(
   75,
-  container.clientWidth / container.clientHeight,
+  container.clientWidth /
+  container.clientHeight,
   0.1,
   1000
 );
+
 camera.position.z = 10;
 
 /* RENDERER */
-const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-renderer.setSize(container.clientWidth, container.clientHeight);
-renderer.setPixelRatio(window.devicePixelRatio);
-container.appendChild(renderer.domElement);
+const renderer =
+new THREE.WebGLRenderer({
+  alpha:true,
+  antialias:true
+});
+
+renderer.setSize(
+  container.clientWidth,
+  container.clientHeight
+);
+
+renderer.setPixelRatio(
+  Math.min(
+    window.devicePixelRatio,
+    2
+  )
+);
+
+container.appendChild(
+  renderer.domElement
+);
 
 /* LIGHT */
-const light = new THREE.PointLight(0xffffff, 1.5);
-light.position.set(10, 10, 10);
+const light =
+new THREE.PointLight(
+  0xffffff,
+  2
+);
+
+light.position.set(
+  10,
+  10,
+  10
+);
+
 scene.add(light);
 
 /* GRID */
-const grid = new THREE.GridHelper(20, 20, 0x7F00FF, 0x111111);
-grid.material.opacity = 0.15;
-grid.material.transparent = true;
+const grid =
+new THREE.GridHelper(
+  20,
+  20,
+  0x7F00FF,
+  0x111111
+);
+
+grid.material.opacity =
+0.12;
+
+grid.material.transparent =
+true;
+
 scene.add(grid);
-/* ================= 🌌 STARFIELD ================= */
-const starGeometry = new THREE.BufferGeometry();
+
+/* STARS */
+const starGeometry =
+new THREE.BufferGeometry();
+
 const starCount = 1200;
 
-const starPositions = new Float32Array(starCount * 3);
+const positions =
+new Float32Array(
+  starCount * 3
+);
 
-for (let i = 0; i < starCount * 3; i++) {
-  starPositions[i] = (Math.random() - 0.5) * 60; // spread wide
+for(
+  let i=0;
+  i<starCount*3;
+  i++
+){
+  positions[i] =
+  (Math.random()-0.5)*60;
 }
 
 starGeometry.setAttribute(
-  'position',
-  new THREE.BufferAttribute(starPositions, 3)
+  "position",
+  new THREE.BufferAttribute(
+    positions,
+    3
+  )
 );
 
-const starMaterial = new THREE.PointsMaterial({
-  size: 0.06,
-  transparent: true,
-  opacity: 0.8
+const starMaterial =
+new THREE.PointsMaterial({
+  size:0.06,
+  transparent:true,
+  opacity:0.8
 });
 
-const stars = new THREE.Points(starGeometry, starMaterial);
+const stars =
+new THREE.Points(
+  starGeometry,
+  starMaterial
+);
+
 scene.add(stars);
-/* CALCULATE VISIBLE AREA */
-const distance = camera.position.z;
-const vFov = (camera.fov * Math.PI) / 180;
 
-const visibleHeight = 2 * Math.tan(vFov / 2) * distance;
-const visibleWidth = visibleHeight * camera.aspect;
+/* AREA */
+const distance =
+camera.position.z;
 
-/* LOGOS */
+const vFov =
+(camera.fov*Math.PI)/180;
+
+const visibleHeight =
+2*Math.tan(vFov/2)
+* distance;
+
+const visibleWidth =
+visibleHeight *
+camera.aspect;
+
+/* ================= LOGOS ================= */
+
 const loader = new THREE.TextureLoader();
+loader.crossOrigin = "anonymous";
 
 const logos = [
 
-  /* 💻 LANGUAGES */
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
+/* LANGUAGES */
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.png",
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.png",
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.png",
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.png",
 
-  /* 🌐 FRONTEND */
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+/* WEB */
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.png",
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.png",
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.png",
 
-  /* ⚙️ BACKEND */
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+/* BACKEND */
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.png",
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.png",
 
-  /* 🧠 AI / ML */
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", // reused for ML
-  "https://upload.wikimedia.org/wikipedia/commons/2/2d/Tensorflow_logo.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/a/ae/Keras_logo.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg",
+/* DATABASE */
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.png",
 
-  /* 🗄 DATABASE */
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg",
+/* TOOLS */
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.png",
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.png",
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.png",
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.png",
 
-  /* 🛠 TOOLS */
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
+/* DEVOPS */
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.png",
 
-  /* ☁️ DEVOPS / CLOUD */
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+/* DESIGN */
+"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.png"
 
-  /* ⚡ EXTRA (OPTIONAL POWER) */
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"
 
 ];
+
 const objects = [];
+const floatData = [];
 
-/* SPREAD LOGOS ACROSS FULL CANVAS */
-logos.forEach((logo) => {
-  const texture = loader.load(logo);
+/* CREATE FLOATING SPRITE LOGOS */
 
-  const geometry = new THREE.PlaneGeometry(1.2, 1.2); // smaller size
-  const material = new THREE.MeshBasicMaterial({
-    map: texture,
-    transparent: true
-  });
+logos.forEach((url)=>{
 
-  const mesh = new THREE.Mesh(geometry, material);
+  loader.load(
 
-  /* 🔥 WIDER SPREAD */
-  mesh.position.x = (Math.random() - 0.5) * visibleWidth * 1.2;
-  mesh.position.y = (Math.random() - 0.5) * visibleHeight * 1.2;
-  mesh.position.z = 0;
+    url,
 
-  scene.add(mesh);
-  objects.push(mesh);
+    (texture)=>{
+
+      texture.minFilter =
+      THREE.LinearFilter;
+
+      const material =
+      new THREE.SpriteMaterial({
+
+        map:texture,
+        transparent:true
+
+      });
+
+      const sprite =
+      new THREE.Sprite(
+        material
+      );
+
+      sprite.scale.set(
+        1.2,
+        1.2,
+        1.2
+      );
+
+      sprite.position.x =
+      (Math.random()-0.5)
+      * visibleWidth * 1.5;
+
+      sprite.position.y =
+      (Math.random()-0.5)
+      * visibleHeight * 1.5;
+
+      sprite.position.z =
+      (Math.random()-0.5)
+      * 8;
+
+      scene.add(sprite);
+
+      objects.push(sprite);
+
+      floatData.push({
+
+        speed:
+        Math.random()*0.6+0.3,
+
+        amp:
+        Math.random()*0.5+0.2,
+
+        offset:
+        Math.random()
+        * Math.PI * 2
+
+      });
+
+    },
+
+    undefined,
+
+    ()=>{
+
+      console.log(
+        "Failed:",
+        url
+      );
+
+    }
+
+  );
+
 });
 
-/* FLOAT ANIMATION */
-const floatData = objects.map(() => ({
-  speed: Math.random() * 0.5 + 0.3,
-  amplitude: Math.random() * 0.4 + 0.2,
-  offset: Math.random() * Math.PI * 2
-}));
+/* ANIMATE */
+function animate(){
 
-function animate() {
-  requestAnimationFrame(animate);
+  requestAnimationFrame(
+    animate
+  );
 
-  const time = Date.now() * 0.001;
+  const t =
+  Date.now()*0.001;
 
-  objects.forEach((obj, i) => {
-    const d = floatData[i];
-    obj.position.y += Math.sin(time * d.speed + d.offset) * 0.01;
-  });
+  stars.rotation.y +=
+  0.0008;
 
-  renderer.render(scene, camera);
+  objects.forEach(
+    (obj,i)=>{
+
+      const d =
+      floatData[i];
+
+      if(!d) return;
+
+      obj.position.y +=
+      Math.sin(
+        t*d.speed
+        + d.offset
+      ) * 0.004;
+
+      obj.rotation.z +=
+      0.002;
+
+    }
+  );
+
+  renderer.render(
+    scene,
+    camera
+  );
+
 }
 
 animate();
 
 /* RESPONSIVE */
-window.addEventListener('resize', () => {
-  renderer.setSize(container.clientWidth, container.clientHeight);
-  camera.aspect = container.clientWidth / container.clientHeight;
-  camera.updateProjectionMatrix();
-});
+window.addEventListener(
+  "resize",
+  ()=>{
+
+    renderer.setSize(
+      container.clientWidth,
+      container.clientHeight
+    );
+
+    camera.aspect =
+    container.clientWidth /
+    container.clientHeight;
+
+    camera.updateProjectionMatrix();
+
+  }
+);
+
 </script>
 {% endblock %}
